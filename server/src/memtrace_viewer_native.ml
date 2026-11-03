@@ -1,6 +1,7 @@
 open! Core
 open! Async
 open Memtrace
+open Memtrace_viewer_analysis
 module Time = Time_float_unix
 module Socket = Async_unix.Unix.Socket
 

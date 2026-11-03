@@ -17,7 +17,10 @@ let wrap ~view ~key_handler =
     Node.div
       ~attrs:
         [ Attr.many_without_merge
-            [ (* Make focusable *) Attr.tabindex (-1); Attr.on_keydown on_keydown ]
+            [ (* Make focusable *)
+              Attr.tabindex (-1)
+            ; Attr.on_keydown_js_of_ocaml on_keydown
+            ]
         ]
       [ view ]
   in

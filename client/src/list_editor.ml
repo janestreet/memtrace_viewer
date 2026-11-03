@@ -40,7 +40,7 @@ let component
                         which makes Enter delete the first item! *)
                      Attr.type_ "button"
                    ; Attr.class_ "list-editor-remove-button"
-                   ; Attr.on_click (fun _ -> remove)
+                   ; Attr.on_click_js_of_ocaml (fun _ -> remove)
                    ; remove_button_attr
                    ]
                  [ glyph ]
@@ -66,7 +66,7 @@ let component
                [ (* Important so that Enter doesn't click this button *)
                  Attr.type_ "button"
                ; Attr.class_ "list-editor-add-item-button"
-               ; Attr.on_click (fun _ -> add_item ())
+               ; Attr.on_click_js_of_ocaml (fun _ -> add_item ())
                ; add_button_attr
                ]
              [ Node.text add_item_text ]
