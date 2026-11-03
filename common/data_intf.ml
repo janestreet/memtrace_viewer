@@ -62,7 +62,7 @@ module type Data = sig
       | Dummy
     [@@deriving sexp, bin_io]
 
-    include Comparable.S with type t := t
+    include Comparable.S [@mode local] with type t := t
     include Hashable.S with type t := t
 
     val defname : t -> string

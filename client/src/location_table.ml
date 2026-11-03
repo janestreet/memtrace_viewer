@@ -117,8 +117,10 @@ let standard_attrs ~fragment ~focus ~set_focus ~on_click_row =
       (Data.Fragment.same fragment focus)
       (Vdom.Attr.class_ "location-table-fragment-in-focus")
   in
-  let click_handler = Vdom.Attr.on_click (fun _ -> on_click_row fragment) in
-  let double_click_handler = Vdom.Attr.on_double_click (fun _ -> set_focus fragment) in
+  let click_handler = Vdom.Attr.on_click_js_of_ocaml (fun _ -> on_click_row fragment) in
+  let double_click_handler =
+    Vdom.Attr.on_double_click_js_of_ocaml (fun _ -> set_focus fragment)
+  in
   Vdom.Attr.many [ focus_class; click_handler; double_click_handler ]
 ;;
 

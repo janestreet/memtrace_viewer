@@ -3,7 +3,7 @@ include Identifier_intf
 
 module Make () : S_with_special = struct
   module T = struct
-    type t = int [@@deriving equal, compare, hash, sexp, bin_io]
+    type t = int [@@deriving equal ~localize, compare ~localize, hash, sexp, bin_io]
   end
 
   include T

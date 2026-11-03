@@ -435,7 +435,7 @@ module Make (Row : Row) (Col_id : Id) = struct
                      if focused then Vdom.Attr.class_ "focused" else Vdom.Attr.empty
                    in
                    let on_click_attr =
-                     Vdom.Attr.on_click (fun _ev ->
+                     Vdom.Attr.on_click_js_of_ocaml (fun _ev ->
                        inject (Action.Set_focus_row (Some row_id)))
                    in
                    Vdom.Node.tr

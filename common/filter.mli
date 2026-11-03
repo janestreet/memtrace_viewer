@@ -4,7 +4,7 @@ module String_relation : sig
   type t =
     | Equals
     | Contains
-  [@@deriving sexp, bin_io, equal]
+  [@@deriving sexp, bin_io, equal ~localize]
 end
 
 module Location_predicate : sig
@@ -13,7 +13,7 @@ module Location_predicate : sig
         { relation : String_relation.t
         ; rhs : string
         }
-  [@@deriving sexp, bin_io, equal]
+  [@@deriving sexp, bin_io, equal ~localize]
 end
 
 type t =
@@ -28,7 +28,7 @@ type t =
   ; include_major_heap : bool
   ; include_external : bool
   }
-[@@deriving sexp, bin_io, equal]
+[@@deriving sexp, bin_io, equal ~localize]
 
 val always_true : t
 val is_always_true : t -> bool

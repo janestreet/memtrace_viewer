@@ -1,0 +1,6 @@
+(library
+ (name memtrace_viewer_analysis)
+ (public_name memtrace_viewer.analysis)
+ (libraries core memtrace memtrace_viewer_common core_kernel.pairing_heap)
+ (preprocess
+  (pps ppx_jane)))

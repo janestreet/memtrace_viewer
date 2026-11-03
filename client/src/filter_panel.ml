@@ -184,14 +184,14 @@ let panel_body
       "form"
       ~attrs:
         [ Attr.id "filter-form"
-        ; Attr.on_submit (fun _ -> on_submit)
+        ; Attr.on_submit_js_of_ocaml (fun _ -> on_submit)
         ; (* Browser-level validation isn't our friend - it rejects numeric inputs if the
              user inputs too many digits (as decided by the step) *)
           Attr.create "novalidate" ""
         ; (* This effectively disables the table or flame graph's keyboard event handler
              whenever the focus is anywhere in the form, so that Enter, arrow keys, etc.
              all work correcly *)
-          Attr.on_keydown (fun _ -> Vdom.Effect.Stop_propagation)
+          Attr.on_keydown_js_of_ocaml (fun _ -> Vdom.Effect.Stop_propagation)
         ]
       [ region_legend
       ; And_view.view filter_clauses

@@ -1,5 +1,4 @@
 open! Core
-open! Async
 open Memtrace_viewer_common
 
 let percent x = x /. 100.

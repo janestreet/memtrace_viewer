@@ -1,9 +1,9 @@
 open! Core
 
 module type Location = sig
-  type t [@@deriving bin_io, sexp, equal]
+  type t [@@deriving bin_io, sexp, equal ~localize]
 
-  include Hashable.S with type t := t
+  include Hashable.S [@mode local] with type t := t
 
   val dummy : t
 
@@ -59,7 +59,7 @@ module type Backtrace = sig
   module Location : Location
 
   (** A backtrace, represented from toplevel to allocation site *)
-  type t = Location.t list [@@deriving sexp, bin_io, compare, hash]
+  type t = Location.t list [@@deriving sexp, bin_io, compare ~localize, hash]
 
   include Comparable.S with type t := t
 
@@ -71,7 +71,7 @@ module type Backtrace = sig
     type backtrace := t
 
     (** A backtrace, represented from allocation site to toplevel *)
-    type t [@@deriving sexp, bin_io, compare, hash]
+    type t [@@deriving sexp, bin_io, compare ~localize, hash]
 
     val of_forward : backtrace -> t
     val of_reversed_list : Location.t list -> t
@@ -172,7 +172,7 @@ module type Fragment = sig
         { prefix_trace : Backtrace.Reversed.t
         ; suffix_trace : Backtrace.t
         }
-      [@@deriving sexp, bin_io, compare]
+      [@@deriving sexp, bin_io, compare ~localize]
 
       include Comparable.S with type t := t
     end

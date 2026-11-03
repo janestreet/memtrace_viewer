@@ -28,7 +28,7 @@ let title_bar ~title ~collapsible ~state ~set_state : Vdom.Node.t option Computa
        let on_click_attr =
          match (collapsible : Collapsible.t) with
          | No -> Attr.empty
-         | Yes _ -> Attr.on_click (fun _ -> set_state (State.flip state))
+         | Yes _ -> Attr.on_click_js_of_ocaml (fun _ -> set_state (State.flip state))
        in
        let collapse_indicator_text =
          match collapsible, state with

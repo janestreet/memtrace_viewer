@@ -1,7 +1,7 @@
 open! Core
 
 module type S = sig
-  type t = private int [@@deriving equal, compare, sexp, bin_io]
+  type t = private int [@@deriving equal ~localize, compare ~localize, sexp, bin_io]
 
   include Comparable.S with type t := t
   include Hashable.S with type t := t

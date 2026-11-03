@@ -43,7 +43,7 @@ module Component (Tab : Tab) = struct
              in
              let on_click_or_disabled =
                if tab_is_enabled tab
-               then Attr.on_click (fun _ -> select_tab tab)
+               then Attr.on_click_js_of_ocaml (fun _ -> select_tab tab)
                else Attr.disabled
              in
              Node.li

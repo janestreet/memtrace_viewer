@@ -32,7 +32,10 @@ let view ~attr ~nodes ~(button_position : Button_position.t) ~state ~set_state =
   in
   let button =
     Node.button
-      ~attrs:[ Attr.classes [ "sidebar-button"; "flat-button" ]; Attr.on_click on_click ]
+      ~attrs:
+        [ Attr.classes [ "sidebar-button"; "flat-button" ]
+        ; Attr.on_click_js_of_ocaml on_click
+        ]
       [ arrow ]
   in
   let button_strip = Node.div ~attrs:[ Attr.class_ "sidebar-button-strip" ] [ button ] in

@@ -1,6 +1,7 @@
 open! Core
 open! Async
 open Memtrace_viewer_common
+open Memtrace_viewer_analysis
 
 let init global_state =
   let f user_state () =

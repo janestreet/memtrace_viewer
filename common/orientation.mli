@@ -1,6 +1,6 @@
 type t =
   | Callers
   | Callees
-[@@deriving sexp, equal]
+[@@deriving sexp, equal ~localize]
 
 val flip : t -> t

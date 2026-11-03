@@ -11,7 +11,7 @@ module Call_site = struct
       ; start_char : int
       ; end_char : int
       }
-    [@@deriving sexp, bin_io, compare, hash]
+    [@@deriving sexp, bin_io, compare ~localize, hash]
   end
 
   include T
@@ -40,7 +40,7 @@ end
 
 module Allocation_site = struct
   module T = struct
-    type t = Call_site.t [@@deriving sexp, bin_io, compare, hash]
+    type t = Call_site.t [@@deriving sexp, bin_io, compare ~localize, hash]
   end
 
   include T
@@ -66,7 +66,8 @@ end
 
 module Function = struct
   module T = struct
-    type t = { defname : string } [@@unboxed] [@@deriving sexp, bin_io, compare, hash]
+    type t = { defname : string }
+    [@@unboxed] [@@deriving sexp, bin_io, compare ~localize, hash]
   end
 
   include T
@@ -116,11 +117,11 @@ module Location = struct
       | Allocator
       | Toplevel
       | Dummy
-    [@@deriving sexp, bin_io, compare, hash]
+    [@@deriving sexp, bin_io, compare ~localize, hash]
   end
 
   include T
-  include Comparable.Make (T)
+  include Comparable.Make [@mode local] (T)
   include Hashable.Make (T)
 
   let create_function func = Function func
@@ -303,7 +304,7 @@ module Empty_suffix_tree : Suffix_tree with type t = unit = struct
           | Empty
           | Allocator
           | Toplevel
-        [@@deriving sexp, hash, compare]
+        [@@deriving sexp, hash, compare ~localize]
       end
 
       include T

@@ -131,7 +131,9 @@ let component
      let div ?(attr = Attr.empty) id body = Node.div ~attrs:[ Attr.id id; attr ] body in
      div
        "app-container"
-       ~attr:(Attr.on_keydown (Keyboard_event_handler.handle_or_ignore_event key_handler))
+       ~attr:
+         (Attr.on_keydown_js_of_ocaml
+            (Keyboard_event_handler.handle_or_ignore_event key_handler))
        (List.concat
           [ (if filter_on_left then [] else [ info_panel_view; filter_panel_view ])
           ; [ div

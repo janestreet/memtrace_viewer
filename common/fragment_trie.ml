@@ -16,7 +16,7 @@ module Make (Location : Location) (Entry : Entry) (Metadata : Metadata) :
 
   module Backtrace = struct
     module T = struct
-      type t = Location.t list [@@deriving sexp, bin_io, compare, hash]
+      type t = Location.t list [@@deriving sexp, bin_io, compare ~localize, hash]
     end
 
     include T
@@ -27,7 +27,7 @@ module Make (Location : Location) (Entry : Entry) (Metadata : Metadata) :
     end
 
     module Reversed : sig
-      type t [@@deriving sexp, bin_io, compare, hash]
+      type t [@@deriving sexp, bin_io, compare ~localize, hash]
 
       include Comparable.S_binable with type t := t
 
@@ -307,7 +307,7 @@ module Make (Location : Location) (Entry : Entry) (Metadata : Metadata) :
             { prefix_trace : Backtrace.Reversed.t
             ; suffix_trace : Backtrace.t
             }
-          [@@deriving sexp, bin_io, compare, hash]
+          [@@deriving sexp, bin_io, compare ~localize, hash]
         end
 
         include T

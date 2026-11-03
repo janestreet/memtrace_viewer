@@ -10,3 +10,8 @@
    virtual_dom.input_widgets virtual_dom.keyboard virtual_dom.svg)
  (preprocess
   (pps js_of_ocaml-ppx bonsai.ppx_bonsai ppx_jane ppx_css)))
+
+(env
+ (_
+  (env-vars
+   (OCAMLPARAM w=-46,keywords=5.2,_))))

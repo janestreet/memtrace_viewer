@@ -6,7 +6,7 @@ module Bound = struct
     | No_bound
     | Open of 'a
     | Closed of 'a
-  [@@deriving sexp, bin_io, equal, quickcheck]
+  [@@deriving sexp, bin_io, equal ~localize, quickcheck]
 end
 
 type 'a t =
@@ -35,7 +35,7 @@ module Make (Point : Point) = struct
     { lower_bound : 'a Bound.t
     ; upper_bound : 'a Bound.t
     }
-  [@@deriving sexp, bin_io, equal, quickcheck]
+  [@@deriving sexp, bin_io, equal ~localize, quickcheck]
 
   let valid_bounds (lower_bound : Point.t Bound.t) (upper_bound : Point.t Bound.t) =
     match lower_bound, upper_bound with
@@ -52,7 +52,7 @@ module Make (Point : Point) = struct
       ~f:(fun { lower_bound; upper_bound } -> valid_bounds lower_bound upper_bound)
   ;;
 
-  type t = Point.t range [@@deriving sexp, bin_io, equal, quickcheck]
+  type t = Point.t range [@@deriving sexp, bin_io, equal ~localize, quickcheck]
 
   let range lower_bound upper_bound = { lower_bound; upper_bound }
   let at_least point = range (Closed point) No_bound
@@ -139,9 +139,9 @@ module Make (Point : Point) = struct
     type 'a or_empty = 'a t =
       | Non_empty of 'a range
       | Empty
-    [@@deriving sexp, bin_io, equal, quickcheck]
+    [@@deriving sexp, bin_io, equal ~localize, quickcheck]
 
-    type t = Point.t or_empty [@@deriving sexp, bin_io, equal, quickcheck]
+    type t = Point.t or_empty [@@deriving sexp, bin_io, equal ~localize, quickcheck]
 
     let range lower_bound upper_bound = Non_empty { lower_bound; upper_bound }
     let at_least point = Non_empty (at_least point)

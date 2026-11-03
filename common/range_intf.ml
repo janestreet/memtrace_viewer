@@ -1,11 +1,11 @@
 open! Core
 
 module type Point = sig
-  type t [@@deriving sexp, bin_io, equal, compare, quickcheck]
+  type t [@@deriving sexp, bin_io, equal ~localize, compare ~localize, quickcheck]
 end
 
 module type Bound = sig
-  type 'a t [@@deriving sexp, bin_io, equal, quickcheck]
+  type 'a t [@@deriving sexp, bin_io, equal ~localize, quickcheck]
 end
 
 module type S = sig
@@ -14,7 +14,7 @@ module type S = sig
 
   type 'a range
   type 'a or_empty
-  type t = Point.t range [@@deriving sexp, bin_io, equal, quickcheck]
+  type t = Point.t range [@@deriving sexp, bin_io, equal ~localize, quickcheck]
 
   val range : Point.t Bound.t -> Point.t Bound.t -> t
   val at_least : Point.t -> t
@@ -42,7 +42,8 @@ module type S = sig
   val disjoint : t -> t -> bool
 
   module Or_empty : sig
-    type nonrec t = Point.t or_empty [@@deriving sexp, bin_io, equal, quickcheck]
+    type nonrec t = Point.t or_empty
+    [@@deriving sexp, bin_io, equal ~localize, quickcheck]
 
     val range : Point.t Bound.t -> Point.t Bound.t -> t
     val all : t
@@ -75,7 +76,7 @@ module type Range = sig
       | No_bound
       | Open of 'a
       | Closed of 'a
-    [@@deriving sexp, bin_io, equal, quickcheck]
+    [@@deriving sexp, bin_io, equal ~localize, quickcheck]
   end
 
   type 'a t =

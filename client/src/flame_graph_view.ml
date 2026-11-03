@@ -60,7 +60,8 @@ module Controls = struct
   let render_button ~glyph ~x ~y ~arrow_base_y ~on_click =
     let on_click _ = on_click in
     Node_svg.g
-      ~attrs:[ Vdom.Attr.class_ "flame-graph-button"; Vdom.Attr.on_click on_click ]
+      ~attrs:
+        [ Vdom.Attr.class_ "flame-graph-button"; Vdom.Attr.on_click_js_of_ocaml on_click ]
       [ Glyph.render glyph x y; render_motion_line ~x ~y ~arrow_base_y ]
   ;;
 end
@@ -257,8 +258,8 @@ module Make (Graph : Graph) = struct
           ; Vdom.Attr.classes [ "flame-graph-node" ]
           ; node_type_class
           ; selected_class
-          ; Vdom.Attr.on_click (fun _ -> cxt.select selector)
-          ; Vdom.Attr.on_double_click (fun _ -> cxt.activate selector)
+          ; Vdom.Attr.on_click_js_of_ocaml (fun _ -> cxt.select selector)
+          ; Vdom.Attr.on_double_click_js_of_ocaml (fun _ -> cxt.activate selector)
           ]
         [ Node_svg.rect
             ~attrs:
